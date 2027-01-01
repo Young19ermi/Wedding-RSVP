@@ -23,38 +23,35 @@ const gallery = [
   { src: "/images/webp/image13.webp", alt: "A special moment" },
   { src: "/images/webp/image14.webp", alt: "A special moment" },
   { src: "/images/webp/image15.webp", alt: "A special moment" },
-  // { src: "/images/webp/image16.webp", alt: "A special moment" },
-  // { src: "/images/webp/image17.webp", alt: "A special moment" },
 ];
-
 const events = [
   {
-    time: "09:00 AM",
+    time: "4:00 ጠዋት (10:00 AM)",
     en: "Guest Arrival",
     am: "የእንግዶች አቀባበል",
-    descriptionEn: "Welcome and reception.",
-    descriptionAm: "እንግዶቻችንን በደስታ መቀበል።",
+    descriptionEn: "Warm welcome and seating at the church.",
+    descriptionAm: "እንግዶቻችንን በቤተክርስቲያን በደስታ መቀበል።",
   },
   {
-    time: "10:00 AM",
-    en: "Wedding Ceremony",
-    am: "የጋብቻ ሥነ ሥርዓት",
-    descriptionEn: "The beginning of our forever.",
-    descriptionAm: "የዘላለም አንድነታችን መጀመሪያ።",
+    time: "6:00 ጠዋት (12:00 AM)",
+    en: "Covenant Ceremony",
+    am: "የቃል ኪዳን ሥነ-ሥርዓት",
+    descriptionEn: "Exchanging vows and prayer before God and family.",
+    descriptionAm: "በእግዚአብሔርና በቤተሰብ ፊት የቃል ኪዳንና የጸሎት ሥነ-ሥርዓት።",
   },
   {
-    time: "12:00 PM",
-    en: "Celebration & Reception",
-    am: "የደስታ በዓል",
-    descriptionEn: "Food, music and celebration.",
-    descriptionAm: "ምግብ፣ ሙዚቃ እና የደስታ በዓል።",
+    time: "8:00 ቀን (2:00 PM)",
+    en: "Reception & Fellowship",
+    am: "የምሳ ግብዣና የምስጋና ጊዜ",
+    descriptionEn: "Lunch, worship, and joyful celebration together.",
+    descriptionAm: "የምሳ ግብዣ፣ የምስጋና መዝሙር እና የደስታ ጊዜ።",
   },
   {
-    time: "02:00 PM",
+    time: "10:00 ቀን (04:00 PM)",
     en: "Photography",
-    am: "የፎቶ ጊዜ",
-    descriptionEn: "Memories with family and friends.",
-    descriptionAm: "ከቤተሰብና ከጓደኞቻችን ጋር ትዝታዎችን ማስቀመጥ።",
+    am: "የፎቶ ፕሮግራም",
+    descriptionEn: "Capturing memories with family and loved ones.",
+    descriptionAm: "ከቤተሰብና ከወዳጆቻችን ጋር የትዝታ ፎቶ መነሳት።",
   },
 ];
 
@@ -106,9 +103,9 @@ const translations = {
     closePhoto: "Close photo",
     previousPhoto: "Previous photo",
     nextPhoto: "Next photo",
-    muteMusic: "Mute music",
-    playMusic: "Play music",
-    musicUnavailable: "Music unavailable",
+    muteMusic: "Mute",
+    playMusic: "Play",
+    musicUnavailable: "",
   },
   am: {
     openingTop: "የሰርግ ግብዣ",
@@ -116,19 +113,20 @@ const translations = {
     openingInstruction: "ግብዣችንን ለማየት ይክፈቱ",
     openInvitation: "የሰርግ ግብዣውን ይክፈቱ",
     heroEyebrow: "በእግዚአብሔር ጸጋ እና ፍቅር",
-    heroDescription: "ከቤተሰቦቻችን ጋር የዘላለም ፍቅራችንን መጀመሪያ እንድታከብሩ በደስታ እንጋብዛችኋለን።",
+    heroDescription:
+      "የማክበር ሰላምታችንን እያቀረብን፣ አብረን የምንጀምረውን አዲስ የሕይወት ጉዞ በደስታ ስናከብር ተገኝተው ደስታችንን እንዲያደምቁልን በትሕትና እንጋብዝዎታለን።",
     saveDate: "ቀኑን ይያዙ",
     date: "እሑድ፣ ጥር 2፣ 2019",
     location: "የሙሽራዋ ቤተሰብ መኖሪያ",
     discover: "የፍቅራችንን ታሪክ ይመልከቱ",
-    bottomNote: "በፍቅር፣ ካሌብ እና ሰማዊት",
+    bottomNote: "በፍቅር፣ ካሌብ እና ሴማዊት",
     welcomeEyebrow: "የማይረሳ ቀን",
     welcomeTitle: "እንኳን ደህና መጡ",
     welcomeMessage:
       "በፍቅር፣ በእምነት እና በአንድነት የሚጀምረውን አዲስ ሕይወታችንን ከእናንተ ጋር ለማክበር በደስታ እንጋብዛችኋለን።",
     verseTitle: "ከሁሉ በላይ እርስ በርሳችሁ ጥልቅ ፍቅር ይኑራችሁ።",
     verseReference: "1 ጴጥሮስ 4፥8",
-    countdownEyebrow: "ወደ ዘላለም አንድነታችን የሚያደርሰን ቆጠራ",
+    countdownEyebrow: "ወደ ታላቁ የደስታ ቀናችን የቀረው ጊዜ",
     countdownTitle: "ታላቁ ቀን",
     days: "ቀናት",
     hours: "ሰዓታት",
@@ -146,7 +144,7 @@ const translations = {
     calendarTitle: "ልዩ ቀናችንን ይያዙ",
     calendarDate: "እሑድ · ጥር 2 · 2019",
     calendarButton: "ወደ GOOGLE CALENDAR ያክሉ",
-    calendarDetails: "የካሌብና የሰማዊትን ሰርግ እንድታከብሩ እንጋብዛችኋለን።",
+    calendarDetails: "የካሌብና የሴማዊትን ሰርግ እንድታከብሩ እንጋብዛችኋለን።",
     closingEyebrow: "በፍቅር እና በምስጋና",
     closingTitle: "ከእናንተ ጋር ለማክበር በጉጉት እንጠብቃለን",
     closingThanks:
@@ -154,9 +152,9 @@ const translations = {
     closePhoto: "ፎቶውን ዝጋ",
     previousPhoto: "ያለፈው ፎቶ",
     nextPhoto: "ቀጣዩ ፎቶ",
-    muteMusic: "ሙዚቃውን ዝጋ",
-    playMusic: "ሙዚቃውን አጫውት",
-    musicUnavailable: "ሙዚቃው አልተገኘም",
+    muteMusic: "ዝጋ",
+    playMusic: "አጫውት",
+    musicUnavailable: "",
   },
 };
 
@@ -444,7 +442,7 @@ export default function Home() {
           >
             <span className="name-first">ካሌብ</span>
             <span className="name-ampersand">&</span>
-            <span className="name-second">ሰማዊት</span>
+            <span className="name-second">ሴማዊት</span>
           </div>
 
           <div className="hero-rule">
@@ -539,7 +537,6 @@ export default function Home() {
       <section className="gallery-section" id="gallery">
         <p className="eyebrow">{t.galleryEyebrow}</p>
         <h2 className="section-title">{t.galleryTitle}</h2>
-        <p className="gallery-description">{t.galleryDescription}</p>
 
         <div className="gallery-grid">
           {gallery.map((photo, index) => (
@@ -631,7 +628,7 @@ export default function Home() {
 
         <p className="closing-names">
           {isAmharic ? "ካሌብ" : "Kaleb"} <span>&</span>{" "}
-          {isAmharic ? "ሰማዊት" : "Semawit"}
+          {isAmharic ? "ሴማዊት" : "Semawit"}
         </p>
 
         <p className="closing-thanks">{t.closingThanks}</p>
