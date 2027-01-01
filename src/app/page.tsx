@@ -500,8 +500,13 @@ export default function Home() {
             </>
           ) : (
             <>
-              <h3>{t.verseTitle}</h3>
-              <p className="scripture-reference">{t.verseReference}</p>
+              <h3 className="amharic-text">አስቴር 6:11 NASV</h3>
+
+              <p className="scripture-amharic amharic-text">
+                [11] ስለዚህ ሐማ ልብሱንና ፈረሱን ወስዶ መርዶክዮስን አለበሰው፤ በዋና ዋና መንገዶች ላይ
+                እየመራም፣ <strong>“ንጉሥ ሊያከብረው ለሚወድደው ሰው ይህ ተደርጎለታል”</strong> እያለ
+                በፊቱ ያውጅ ነበር።
+              </p>
             </>
           )}
         </div>
