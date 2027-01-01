@@ -5,17 +5,19 @@ import { useEffect, useState } from "react";
 const weddingDate = new Date("2027-01-10T00:00:00");
 
 const gallery = [
-  { src: "/images/photo-01.jpg", alt: "Kaleb and Semawit together" },
-  { src: "/images/photo-02.jpg", alt: "A special moment" },
-  { src: "/images/photo-03.jpg", alt: "A beautiful memory" },
-  { src: "/images/photo-04.jpg", alt: "A special moment" },
-  { src: "/images/photo-05.jpg", alt: "A special moment" },
-  { src: "/images/photo-06.jpg", alt: "A special moment" },
-  { src: "/images/photo-07.jpg", alt: "A special moment" },
-  { src: "/images/photo-08.jpg", alt: "A special moment" },
-  { src: "/images/photo-09.jpg", alt: "A special moment" },
-  { src: "/images/photo-10.jpg", alt: "A special moment" },
-  { src: "/images/photo-11.jpg", alt: "A special moment" },
+  { src: "/images/join.webp", alt: "Kaleb and Semawit together" },
+  { src: "/images/image2.webp", alt: "A special moment" },
+  { src: "/images/image3.webp", alt: "A beautiful memory" },
+  { src: "/images/image4.webp", alt: "A special moment" },
+  { src: "/images/image5.webp", alt: "A special moment" },
+  { src: "/images/image6.webp", alt: "A special moment" },
+  { src: "/images/image7.webp", alt: "A special moment" },
+  { src: "/images/image8.webp", alt: "A special moment" },
+  { src: "/images/image9.webp", alt: "A special moment" },
+  { src: "/images/image10.webp", alt: "A special moment" },
+  { src: "/images/image11.webp", alt: "A special moment" },
+  { src: "/images/image1.webp", alt: "A special moment" },
+  { src: "/images/image12.webp", alt: "A special moment" },
 ];
 
 const events = [
@@ -89,8 +91,7 @@ const translations = {
     calendarTitle: "Save Our Special Day",
     calendarDate: "Sunday · January 10 · 2027",
     calendarButton: "ADD TO GOOGLE CALENDAR",
-    calendarDetails:
-      "Join us to celebrate the wedding of Kaleb and Semawit.",
+    calendarDetails: "Join us to celebrate the wedding of Kaleb and Semawit.",
     closingEyebrow: "WITH LOVE AND GRATITUDE",
     closingTitle: "We Can't Wait to Celebrate With You",
     closingThanks:
@@ -105,8 +106,7 @@ const translations = {
     openingInstruction: "ግብዣችንን ለማየት ይክፈቱ",
     openInvitation: "የሰርግ ግብዣውን ይክፈቱ",
     heroEyebrow: "በእግዚአብሔር ጸጋ እና በፍቅር",
-    heroDescription:
-      "ከቤተሰቦቻችን ጋር የዘላለም ፍቅራችንን መጀመሪያ እንድታከብሩ በደስታ እንጋብዛችኋለን።",
+    heroDescription: "ከቤተሰቦቻችን ጋር የዘላለም ፍቅራችንን መጀመሪያ እንድታከብሩ በደስታ እንጋብዛችኋለን።",
     saveDate: "ቀኑን ይያዙ",
     date: "እሑድ፣ ጥር 2፣ 2019",
     location: "የሙሽራዋ ቤተሰብ መኖሪያ",
@@ -126,14 +126,12 @@ const translations = {
     seconds: "ሰከንዶች",
     galleryEyebrow: "ውብ ትዝታዎቻችን",
     galleryTitle: "ከእኛ ትዝታዎች",
-    galleryDescription:
-      "እያንዳንዱ ፎቶ የራሱን ታሪክ ይነግራል። ከምንወዳቸው ትዝታዎች ጥቂቶቹን ይመልከቱ።",
+    galleryDescription: "እያንዳንዱ ፎቶ የራሱን ታሪክ ይነግራል። ከምንወዳቸው ትዝታዎች ጥቂቶቹን ይመልከቱ።",
     viewPhoto: "ፎቶውን ይመልከቱ",
     viewPhotoLabel: (number: number) => `ፎቶ ${number}ን ይመልከቱ`,
     programEyebrow: "በደስታችን ይቀላቀሉን",
     programTitle: "የሰርጋችን የቀን መርሃ ግብር",
-    programIntro:
-      "በፍቅር፣ በበረከት እና በማይረሱ ትዝታዎች የተሞላ ውብ ቀን።",
+    programIntro: "በፍቅር፣ በበረከት እና በማይረሱ ትዝታዎች የተሞላ ውብ ቀን።",
     calendarEyebrow: "ጥር 2፣ 2019",
     calendarTitle: "ልዩ ቀናችንን ይያዙ",
     calendarDate: "እሑድ · ጥር 2 · 2019",
@@ -310,9 +308,7 @@ export default function Home() {
           <div className="hero-save-date">
             <p className="eyebrow">{t.saveDate}</p>
             <h2 className="date-heading">{formatWeddingDate(language)}</h2>
-            <p className="hero-location">
-              ◉ &nbsp; {t.location}
-            </p>
+            <p className="hero-location">◉ &nbsp; {t.location}</p>
           </div>
 
           <a className="scroll-link" href="#welcome">
@@ -333,7 +329,9 @@ export default function Home() {
         <img
           className="wedding-rings"
           src="/images/wedding-rings.jpg"
-          alt={isAmharic ? "የሰርግ ቀለበቶች ፎቶ" : "A photograph of two wedding rings"}
+          alt={
+            isAmharic ? "የሰርግ ቀለበቶች ፎቶ" : "A photograph of two wedding rings"
+          }
         />
 
         <p className="welcome-message">{t.welcomeMessage}</p>
@@ -343,16 +341,11 @@ export default function Home() {
 
           {isAmharic ? (
             <>
-              <h3 className="amharic-text">
-                አስቴር 6:11 NASV
-              </h3>
+              <h3 className="amharic-text">አስቴር 6:11 NASV</h3>
               <p className="scripture-amharic amharic-text">
-                [11] ስለዚህ ሐማ ልብሱንና ፈረሱን ወስዶ መርዶክዮስን አለበሰው፤
-                በዋና ዋና መንገዶች ላይ እየመራም፣{" "}
-                <strong>
-                  “ንጉሥ ሊያከብረው ለሚወድደው ሰው ይህ ተደርጎለታል”
-                </strong>{" "}
-                እያለ በፊቱ ያውጅ ነበር።
+                [11] ስለዚህ ሐማ ልብሱንና ፈረሱን ወስዶ መርዶክዮስን አለበሰው፤ በዋና ዋና መንገዶች ላይ
+                እየመራም፣ <strong>“ንጉሥ ሊያከብረው ለሚወድደው ሰው ይህ ተደርጎለታል”</strong> እያለ
+                በፊቱ ያውጅ ነበር።
               </p>
             </>
           ) : (
