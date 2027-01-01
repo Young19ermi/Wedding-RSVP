@@ -1,8 +1,9 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import MusicPlayer from "./components/MusicPlayer";
 
-const weddingDate = new Date("2027-01-10T00:00:00");
+const weddingDate = new Date("2027-01-10T10:00:00");
 
 const gallery = [
   { src: "/images/webp/join.webp", alt: "Kaleb and Semawit together" },
@@ -185,6 +186,7 @@ export default function Home() {
     };
 
     updateCountdown();
+
     const timer = window.setInterval(updateCountdown, 1000);
 
     return () => window.clearInterval(timer);
@@ -194,12 +196,16 @@ export default function Home() {
     if (activePhoto === null) return;
 
     const closeOnEscape = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setActivePhoto(null);
+      if (event.key === "Escape") {
+        setActivePhoto(null);
+      }
+
       if (event.key === "ArrowRight") {
         setActivePhoto((current) =>
           current === null ? null : (current + 1) % gallery.length,
         );
       }
+
       if (event.key === "ArrowLeft") {
         setActivePhoto((current) =>
           current === null
@@ -220,7 +226,7 @@ export default function Home() {
 
   const calendarUrl = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(
     "Kaleb & Semawit Wedding",
-  )}&dates=20270110T060000Z/20270110T140000Z&details=${encodeURIComponent(
+  )}&dates=20270110T070000Z/20270110T150000Z&details=${encodeURIComponent(
     t.calendarDetails,
   )}`;
 
@@ -275,7 +281,9 @@ export default function Home() {
           >
             EN
           </button>
+
           <span />
+
           <button
             className={isAmharic ? "active" : ""}
             onClick={() => setLanguage("am")}
@@ -332,6 +340,8 @@ export default function Home() {
           alt={
             isAmharic ? "የሰርግ ቀለበቶች ፎቶ" : "A photograph of two wedding rings"
           }
+          loading="lazy"
+          decoding="async"
         />
 
         <p className="welcome-message">{t.welcomeMessage}</p>
@@ -342,6 +352,7 @@ export default function Home() {
           {isAmharic ? (
             <>
               <h3 className="amharic-text">አስቴር 6:11 NASV</h3>
+
               <p className="scripture-amharic amharic-text">
                 [11] ስለዚህ ሐማ ልብሱንና ፈረሱን ወስዶ መርዶክዮስን አለበሰው፤ በዋና ዋና መንገዶች ላይ
                 እየመራም፣ <strong>“ንጉሥ ሊያከብረው ለሚወድደው ሰው ይህ ተደርጎለታል”</strong> እያለ
@@ -378,7 +389,7 @@ export default function Home() {
       </section>
 
       {/* GALLERY */}
-      <section className="gallery-section">
+      <section className="gallery-section" id="gallery">
         <p className="eyebrow">{t.galleryEyebrow}</p>
         <h2 className="section-title">{t.galleryTitle}</h2>
         <p className="gallery-description">{t.galleryDescription}</p>
@@ -394,7 +405,17 @@ export default function Home() {
               <img
                 src={photo.src}
                 alt={isAmharic ? `የትዝታ ፎቶ ${index + 1}` : photo.alt}
+                loading="lazy"
+                decoding="async"
+                onLoad={(event) => event.currentTarget.classList.add("loaded")}
+                onError={(event) => {
+                  event.currentTarget.style.display = "none";
+                  event.currentTarget.parentElement?.classList.add(
+                    "image-error",
+                  );
+                }}
               />
+
               <span className="gallery-hover">{t.viewPhoto}</span>
             </button>
           ))}
@@ -448,6 +469,7 @@ export default function Home() {
       {/* CLOSING */}
       <section className="closing-section">
         <span className="closing-flower">❧</span>
+
         <p className="eyebrow">{t.closingEyebrow}</p>
 
         <h2 className="closing-title">{t.closingTitle}</h2>
@@ -456,6 +478,8 @@ export default function Home() {
           className="closing-rings"
           src="/images/wedding-rings.jpg"
           alt={isAmharic ? "የሰርግ ቀለበቶች" : "Wedding rings"}
+          loading="lazy"
+          decoding="async"
         />
 
         <p className="closing-names">
@@ -466,6 +490,7 @@ export default function Home() {
         <p className="closing-thanks">{t.closingThanks}</p>
 
         <div className="closing-divider">✧ ───── ✧</div>
+
         <p className="eyebrow">{t.calendarEyebrow}</p>
       </section>
 
@@ -507,6 +532,7 @@ export default function Home() {
               src={gallery[activePhoto].src}
               alt={gallery[activePhoto].alt}
             />
+
             <p>
               {activePhoto + 1} / {gallery.length}
             </p>
@@ -524,6 +550,9 @@ export default function Home() {
           </button>
         </div>
       )}
+
+      {/* FLOATING MUSIC PLAYER */}
+      <MusicPlayer />
     </main>
   );
 }

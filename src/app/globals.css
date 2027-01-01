@@ -13,6 +13,10 @@
   font-display: swap;
 }
 
+/* =========================================
+   GLOBAL VARIABLES
+========================================= */
+
 :root {
   --ivory: #f8f4ed;
   --paper: #fffdf8;
@@ -39,7 +43,9 @@ body {
   color: var(--dark);
   font-family: Arial, sans-serif;
 }
-button, a {
+
+button,
+a {
   font: inherit;
 }
 
@@ -110,14 +116,14 @@ a:focus-visible {
 .opening-screen::after {
   position: absolute;
   inset: 12px;
-  border: 1px solid rgba(185,154,104,.42);
+  border: 1px solid rgba(185, 154, 104, .42);
   content: "";
   pointer-events: none;
 }
 
 .opening-screen::after {
   inset: 18px;
-  border-color: rgba(185,154,104,.2);
+  border-color: rgba(185, 154, 104, .2);
 }
 
 .opening-frame {
@@ -150,7 +156,7 @@ a:focus-visible {
   background: transparent;
   cursor: pointer;
   perspective: 1400px;
-  filter: drop-shadow(0 22px 30px rgba(74,53,37,.15));
+  filter: drop-shadow(0 22px 30px rgba(74, 53, 37, .15));
 }
 
 .envelope-back,
@@ -158,13 +164,13 @@ a:focus-visible {
   position: absolute;
   inset: 0;
   border: 1px solid #d3bd98;
-  background: linear-gradient(145deg,#f1e8db,#e4d5c0);
+  background: linear-gradient(145deg, #f1e8db, #e4d5c0);
 }
 
 .envelope-front {
   z-index: 3;
   overflow: hidden;
-  background: linear-gradient(145deg,#eee4d5,#e6d8c4);
+  background: linear-gradient(145deg, #eee4d5, #e6d8c4);
 }
 
 .envelope-fold {
@@ -174,19 +180,19 @@ a:focus-visible {
 }
 
 .envelope-fold-left {
-  background: linear-gradient(115deg,#f2e9dc,#e5d6c1);
-  clip-path: polygon(0 0,51% 55%,0 100%);
+  background: linear-gradient(115deg, #f2e9dc, #e5d6c1);
+  clip-path: polygon(0 0, 51% 55%, 0 100%);
 }
 
 .envelope-fold-right {
-  background: linear-gradient(245deg,#f4ecdf,#e3d3bd);
-  clip-path: polygon(100% 0,49% 55%,100% 100%);
+  background: linear-gradient(245deg, #f4ecdf, #e3d3bd);
+  clip-path: polygon(100% 0, 49% 55%, 100% 100%);
 }
 
 .envelope-fold-bottom {
-  border-top: 1px solid rgba(185,154,104,.4);
-  background: linear-gradient(0deg,#dfceb5,#eee3d2);
-  clip-path: polygon(0 100%,50% 48%,100% 100%);
+  border-top: 1px solid rgba(185, 154, 104, .4);
+  background: linear-gradient(0deg, #dfceb5, #eee3d2);
+  clip-path: polygon(0 100%, 50% 48%, 100% 100%);
 }
 
 .wax-seal {
@@ -198,14 +204,14 @@ a:focus-visible {
   width: 58px;
   height: 58px;
   place-items: center;
-  transform: translate(-50%,-50%);
-  border: 1px solid rgba(255,255,255,.38);
+  transform: translate(-50%, -50%);
+  border: 1px solid rgba(255, 255, 255, .38);
   border-radius: 50%;
-  background: radial-gradient(circle at 35% 30%,#91545d,#713b45 72%);
+  background: radial-gradient(circle at 35% 30%, #91545d, #713b45 72%);
   color: #f7e9d4;
-  box-shadow: 0 4px 12px rgba(74,35,43,.25);
+  box-shadow: 0 4px 12px rgba(74, 35, 43, .25);
   pointer-events: none;
-  font-family: Georgia,serif;
+  font-family: Georgia, serif;
 }
 
 .envelope-flap {
@@ -216,8 +222,8 @@ a:focus-visible {
   width: 100%;
   height: 56%;
   transform-origin: top center;
-  background: linear-gradient(180deg,#f6eee2,#e4d4bd);
-  clip-path: polygon(0 0,100% 0,50% 100%);
+  background: linear-gradient(180deg, #f6eee2, #e4d4bd);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
   pointer-events: none;
 }
 
@@ -232,14 +238,14 @@ a:focus-visible {
 
 .opening-instruction span {
   color: #8b7c6b;
-  font-family: Georgia,serif;
+  font-family: Georgia, serif;
   font-size: 18px;
 }
 
 .opening-bottomline {
   margin-top: 47px;
   color: #a48a63;
-  font-family: Georgia,serif;
+  font-family: Georgia, serif;
   font-size: 14px;
   letter-spacing: 3px;
 }
@@ -267,11 +273,11 @@ a:focus-visible {
   background-image:
     linear-gradient(
       to bottom,
-      rgba(30,22,20,.42),
-      rgba(30,22,20,.25) 45%,
-      rgba(30,22,20,.72)
+      rgba(30, 22, 20, .42),
+      rgba(30, 22, 20, .25) 45%,
+      rgba(30, 22, 20, .72)
     ),
-    url("/images/webp/wedding-hero.webp");
+    url("/images/wedding-hero.jpg");
   background-position: center;
   background-size: cover;
   background-repeat: no-repeat;
@@ -285,9 +291,9 @@ a:focus-visible {
   inset: 0;
   background: linear-gradient(
     180deg,
-    rgba(30,22,20,.15),
-    rgba(30,22,20,.25),
-    rgba(30,22,20,.4)
+    rgba(30, 22, 20, .15),
+    rgba(30, 22, 20, .25),
+    rgba(30, 22, 20, .4)
   );
   pointer-events: none;
 }
@@ -295,7 +301,7 @@ a:focus-visible {
 .hero::after {
   position: absolute;
   inset: 15px;
-  border: 1px solid rgba(255,255,255,.2);
+  border: 1px solid rgba(255, 255, 255, .2);
   content: "";
   pointer-events: none;
 }
@@ -309,9 +315,9 @@ a:focus-visible {
   align-items: center;
   gap: 12px;
   padding: 9px 14px;
-  border: 1px solid rgba(255,255,255,.4);
+  border: 1px solid rgba(255, 255, 255, .4);
   border-radius: 30px;
-  background: rgba(30,24,22,.25);
+  background: rgba(30, 24, 22, .25);
   backdrop-filter: blur(10px);
 }
 
@@ -319,7 +325,7 @@ a:focus-visible {
   padding: 0;
   border: 0;
   background: transparent;
-  color: rgba(255,255,255,.7);
+  color: rgba(255, 255, 255, .7);
   cursor: pointer;
   font-size: 11px;
 }
@@ -332,14 +338,14 @@ a:focus-visible {
 .language-switcher span {
   width: 1px;
   height: 13px;
-  background: rgba(255,255,255,.5);
+  background: rgba(255, 255, 255, .5);
 }
 
 .hero-content {
   position: relative;
   z-index: 1;
   display: flex;
-  width: min(100%,700px);
+  width: min(100%, 700px);
   flex-direction: column;
   align-items: center;
 }
@@ -349,7 +355,7 @@ a:focus-visible {
 }
 
 /* =========================================
-   AMHARIC COUPLE NAMES
+   COUPLE NAMES
 ========================================= */
 
 .couple-names {
@@ -364,7 +370,7 @@ a:focus-visible {
   font-weight: 400;
   line-height: 1.12;
   text-align: center;
-  text-shadow: 0 3px 25px rgba(0,0,0,.4);
+  text-shadow: 0 3px 25px rgba(0, 0, 0, .4);
 }
 
 .couple-names span {
@@ -447,7 +453,7 @@ a:focus-visible {
 .hero-description {
   max-width: 390px;
   margin: 0 auto;
-  color: rgba(255,250,241,.95);
+  color: rgba(255, 250, 241, .95);
   font-size: 14px;
   line-height: 2;
 }
@@ -459,8 +465,8 @@ a:focus-visible {
 .date-heading {
   margin: 12px 0 4px;
   color: #fffaf1;
-  font-family: Georgia,serif;
-  font-size: clamp(20px,5vw,30px);
+  font-family: Georgia, serif;
+  font-size: clamp(20px, 5vw, 30px);
   font-weight: 400;
   letter-spacing: 1.5px;
 }
@@ -471,7 +477,7 @@ a:focus-visible {
 
 .hero-location {
   margin: 12px 0 0;
-  color: rgba(255,250,241,.85);
+  color: rgba(255, 250, 241, .85);
   font-size: 12px;
 }
 
@@ -481,7 +487,7 @@ a:focus-visible {
   gap: 12px;
   margin-top: 40px;
   padding-bottom: 9px;
-  border-bottom: 1px solid rgba(255,255,255,.45);
+  border-bottom: 1px solid rgba(255, 255, 255, .45);
   color: white;
   font-size: 9px;
   letter-spacing: 2px;
@@ -496,7 +502,7 @@ a:focus-visible {
   position: absolute;
   z-index: 1;
   bottom: 25px;
-  color: rgba(255,250,241,.7);
+  color: rgba(255, 250, 241, .7);
   font-size: 8px;
   letter-spacing: 3px;
 }
@@ -513,12 +519,12 @@ a:focus-visible {
 
 .wedding-rings {
   display: block;
-  width: min(100%,350px);
+  width: min(100%, 350px);
   aspect-ratio: 4 / 3;
   margin: 40px auto 30px;
   border: 8px solid white;
   object-fit: cover;
-  box-shadow: 0 15px 35px rgba(50,35,25,.12);
+  box-shadow: 0 15px 35px rgba(50, 35, 25, .12);
 }
 
 .welcome-message {
@@ -535,13 +541,15 @@ a:focus-visible {
   margin: 45px auto;
   padding: 42px 30px 38px;
   border: 1px solid #dfd1ba;
-  background: radial-gradient(ellipse at top,rgba(247,240,226,.8),transparent 70%),var(--ivory);
+  background:
+    radial-gradient(ellipse at top, rgba(247, 240, 226, .8), transparent 70%),
+    var(--ivory);
 }
 
 .scripture-ornament {
   display: block;
   color: var(--gold);
-  font-family: Georgia,serif;
+  font-family: Georgia, serif;
   font-size: 52px;
   line-height: .8;
 }
@@ -549,8 +557,8 @@ a:focus-visible {
 .scripture-card h3 {
   margin: 25px 0;
   color: var(--burgundy);
-  font-family: Georgia,serif;
-  font-size: clamp(23px,5vw,33px);
+  font-family: Georgia, serif;
+  font-size: clamp(23px, 5vw, 33px);
   font-weight: 400;
   line-height: 1.5;
 }
@@ -559,6 +567,18 @@ a:focus-visible {
   color: var(--gold);
   font-size: 9px;
   letter-spacing: 2px;
+}
+
+.scripture-amharic {
+  margin: 20px 0 0;
+  color: var(--burgundy);
+  font-size: 17px;
+  line-height: 2.1;
+  text-align: center;
+}
+
+.scripture-amharic strong {
+  font-weight: 700;
 }
 
 /* =========================================
@@ -573,8 +593,8 @@ a:focus-visible {
 
 .countdown-grid {
   display: grid;
-  width: min(100%,490px);
-  grid-template-columns: repeat(4,1fr);
+  width: min(100%, 490px);
+  grid-template-columns: repeat(4, 1fr);
   gap: 10px;
   margin: 40px auto 0;
 }
@@ -590,8 +610,8 @@ a:focus-visible {
 
 .countdown-item strong {
   color: var(--burgundy);
-  font-family: Georgia,serif;
-  font-size: clamp(27px,7vw,42px);
+  font-family: Georgia, serif;
+  font-size: clamp(27px, 7vw, 42px);
   font-weight: 400;
   font-variant-numeric: tabular-nums;
 }
@@ -623,8 +643,8 @@ a:focus-visible {
 
 .gallery-grid {
   display: grid;
-  width: min(100%,950px);
-  grid-template-columns: repeat(3,1fr);
+  width: min(100%, 950px);
+  grid-template-columns: repeat(3, 1fr);
   gap: 12px;
   margin: auto;
 }
@@ -637,14 +657,55 @@ a:focus-visible {
   padding: 0;
   border: 0;
   background: #e8ded0;
+  isolation: isolate;
   cursor: pointer;
 }
 
+/* Champagne shimmer while images load */
+
+.gallery-photo::before {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  background: linear-gradient(
+    105deg,
+    transparent 25%,
+    rgba(255, 255, 255, .55) 45%,
+    rgba(223, 203, 168, .45) 50%,
+    transparent 70%
+  );
+  background-size: 250% 100%;
+  animation: gallery-shimmer 1.8s linear infinite;
+  content: "";
+  pointer-events: none;
+}
+
+@keyframes gallery-shimmer {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: -150% 0;
+  }
+}
+
 .gallery-photo img {
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform .6s ease;
+  opacity: 0;
+  transition:
+    opacity .5s ease,
+    transform .6s ease;
+}
+
+.gallery-photo img.loaded {
+  opacity: 1;
+}
+
+.gallery-photo:has(img.loaded)::before {
+  display: none;
 }
 
 .gallery-photo:hover img {
@@ -653,10 +714,11 @@ a:focus-visible {
 
 .gallery-hover {
   position: absolute;
+  z-index: 2;
   inset: 0;
   display: grid;
   place-items: center;
-  background: rgba(54,35,35,.35);
+  background: rgba(54, 35, 35, .35);
   color: white;
   font-size: 10px;
   letter-spacing: 2px;
@@ -750,7 +812,7 @@ a:focus-visible {
 .timeline-content h3 {
   margin: 12px 0 5px;
   color: var(--burgundy);
-  font-family: Georgia,serif;
+  font-family: Georgia, serif;
   font-size: 24px;
   font-weight: 400;
 }
@@ -816,25 +878,25 @@ a:focus-visible {
   max-width: 700px;
   margin: 30px auto;
   color: #fff8ed;
-  font-family: Georgia,serif;
-  font-size: clamp(40px,9vw,70px);
+  font-family: Georgia, serif;
+  font-size: clamp(40px, 9vw, 70px);
   font-weight: 400;
   line-height: 1.12;
 }
 
 .closing-rings {
   display: block;
-  width: min(100%,240px);
+  width: min(100%, 240px);
   aspect-ratio: 1;
   margin: 35px auto;
-  border: 5px solid rgba(255,255,255,.3);
+  border: 5px solid rgba(255, 255, 255, .3);
   border-radius: 50%;
   object-fit: cover;
 }
 
 .closing-names {
   margin: 35px 0;
-  font-family: Georgia,serif;
+  font-family: Georgia, serif;
   font-size: 19px;
   letter-spacing: 2px;
 }
@@ -869,7 +931,7 @@ a:focus-visible {
   align-items: center;
   justify-content: center;
   padding: 55px 70px;
-  background: rgba(25,20,19,.97);
+  background: rgba(25, 20, 19, .97);
   color: white;
 }
 
@@ -881,7 +943,7 @@ a:focus-visible {
   width: 45px;
   height: 45px;
   place-items: center;
-  border: 1px solid rgba(255,255,255,.25);
+  border: 1px solid rgba(255, 255, 255, .25);
   border-radius: 50%;
   background: transparent;
   color: white;
@@ -906,7 +968,7 @@ a:focus-visible {
 }
 
 .lightbox-content p {
-  color: rgba(255,255,255,.65);
+  color: rgba(255, 255, 255, .65);
   font-size: 10px;
   letter-spacing: 2px;
 }
@@ -914,33 +976,19 @@ a:focus-visible {
 .lightbox-arrow {
   position: absolute;
   top: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
+  display: grid;
   width: 46px;
   height: 46px;
-
+  place-items: center;
   padding: 0;
-  margin: 0;
-
   transform: translateY(-50%);
-
-  border: 1px solid rgba(255, 255, 255, 0.25);
+  border: 1px solid rgba(255, 255, 255, .25);
   border-radius: 50%;
-
-  background: rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, .08);
   color: white;
-
   cursor: pointer;
+  font-size: 30px;
   line-height: 1;
-}
-
-.lightbox-arrow svg {
-  display: block;
-  width: 21px;
-  height: 21px;
-  flex-shrink: 0;
 }
 
 .lightbox-previous {
@@ -949,6 +997,80 @@ a:focus-visible {
 
 .lightbox-next {
   right: 20px;
+}
+
+/* =========================================
+   MUSIC PLAYER
+========================================= */
+
+.music-control {
+  position: fixed;
+  z-index: 150;
+  right: 22px;
+  bottom: 22px;
+  display: grid;
+  width: 48px;
+  height: 48px;
+  place-items: center;
+  border: 1px solid rgba(223, 203, 168, .8);
+  border-radius: 50%;
+  background: rgba(113, 59, 69, .94);
+  color: #fff8ed;
+  box-shadow: 0 5px 20px rgba(35, 25, 20, .2);
+  cursor: pointer;
+  font-size: 23px;
+  backdrop-filter: blur(8px);
+}
+
+.music-control.is-playing {
+  animation: music-pulse 2s ease-in-out infinite;
+}
+
+@keyframes music-pulse {
+  0%, 100% {
+    box-shadow: 0 5px 20px rgba(35, 25, 20, .2);
+  }
+  50% {
+    box-shadow: 0 5px 25px rgba(185, 154, 104, .55);
+  }
+}
+
+/* =========================================
+   PERFORMANCE
+========================================= */
+
+.gallery-section,
+.welcome-section,
+.countdown-section,
+.program-section,
+.calendar-section,
+.closing-section {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 700px;
+}
+
+.gallery-photo img {
+  backface-visibility: hidden;
+}
+
+/* =========================================
+   AMHARIC LANGUAGE MODE
+========================================= */
+
+main.amharic-mode,
+main.amharic-mode * {
+  font-family: "Waldba", serif;
+}
+
+main.amharic-mode .name-ampersand,
+main.amharic-mode .wax-seal {
+  font-family: "Waldba", serif;
+}
+
+.amharic-mode .section-title,
+.amharic-mode .closing-title,
+.amharic-mode .timeline-content h3 {
+  line-height: 1.6;
 }
 
 /* =========================================
@@ -966,7 +1088,7 @@ a:focus-visible {
   }
 
   .couple-names {
-    font-size: clamp(70px,18vw,105px);
+    font-size: clamp(70px, 18vw, 105px);
     margin: 25px 0;
   }
 
@@ -976,7 +1098,7 @@ a:focus-visible {
   }
 
   .date-heading {
-    font-size: clamp(18px,5vw,25px);
+    font-size: clamp(18px, 5vw, 25px);
   }
 
   .language-switcher {
@@ -1006,7 +1128,7 @@ a:focus-visible {
   }
 
   .gallery-grid {
-    grid-template-columns: repeat(2,1fr);
+    grid-template-columns: repeat(2, 1fr);
     gap: 7px;
   }
 
@@ -1038,6 +1160,13 @@ a:focus-visible {
     width: 36px;
     height: 36px;
   }
+
+  .music-control {
+    right: 15px;
+    bottom: 15px;
+    width: 44px;
+    height: 44px;
+  }
 }
 
 @media (max-width: 360px) {
@@ -1059,6 +1188,16 @@ a:focus-visible {
   }
 }
 
+@media (hover: none) {
+  .gallery-photo:hover img {
+    transform: none;
+  }
+
+  .gallery-hover {
+    display: none;
+  }
+}
+
 /* =========================================
    ACCESSIBILITY
 ========================================= */
@@ -1075,57 +1214,4 @@ a:focus-visible {
     animation-iteration-count: 1 !important;
     transition-duration: .01ms !important;
   }
-}
-/* =========================================
-   AMHARIC LANGUAGE MODE
-========================================= */
-
-main.amharic-mode,
-main.amharic-mode * {
-  font-family: "Waldba", serif;
-}
-
-main.amharic-mode .name-ampersand,
-main.amharic-mode .wax-seal {
-  font-family: "Waldba", serif;
-}
-
-.scripture-amharic {
-  margin: 20px 0 0;
-  color: var(--burgundy);
-  font-size: 17px;
-  line-height: 2.1;
-  text-align: center;
-}
-
-.scripture-amharic strong {
-  font-weight: 700;
-}
-
-/* Keep Amharic section headings readable */
-.amharic-mode .section-title,
-.amharic-mode .closing-title,
-.amharic-mode .timeline-content h3 {
-  line-height: 1.6;
-}
-
-/* =========================================
-   LIGHTBOX ARROW ALIGNMENT
-========================================= */
-
-.lightbox-arrow {
-  display: grid;
-  place-items: center;
-  padding: 0;
-  line-height: 1;
-  text-align: center;
-}
-
-.lightbox-arrow svg {
-  display: block;
-}
-
-.lightbox-arrow.lightbox-next,
-.lightbox-arrow.lightbox-previous {
-  font-size: 30px;
 }
