@@ -1,9 +1,12 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import MusicPlayer from "./components/MusicPlayer";
+import { useEffect, useRef, useState } from "react";
 
 const weddingDate = new Date("2027-01-10T10:00:00");
+
+// Temporary Christian background music
+const MUSIC_URL =
+  "https://commons.wikimedia.org/wiki/Special:Redirect/file/Praise,_my_soul,_the_King_of_heaven.ogg";
 
 const gallery = [
   { src: "/images/webp/join.webp", alt: "Kaleb and Semawit together" },
@@ -100,6 +103,9 @@ const translations = {
     closePhoto: "Close photo",
     previousPhoto: "Previous photo",
     nextPhoto: "Next photo",
+    muteMusic: "Mute music",
+    playMusic: "Play music",
+    musicUnavailable: "Music unavailable",
   },
   am: {
     openingTop: "የሰርግ ግብዣ",
@@ -145,6 +151,9 @@ const translations = {
     closePhoto: "ፎቶውን ዝጋ",
     previousPhoto: "ያለፈው ፎቶ",
     nextPhoto: "ቀጣዩ ፎቶ",
+    muteMusic: "ሙዚቃውን ዝጋ",
+    playMusic: "ሙዚቃውን አጫውት",
+    musicUnavailable: "ሙዚቃው አልተገኘም",
   },
 };
 
@@ -158,16 +167,75 @@ function formatWeddingDate(language: "en" | "am") {
 export default function Home() {
   const [opened, setOpened] = useState(false);
   const [language, setLanguage] = useState<"en" | "am">("en");
+
   const [countdown, setCountdown] = useState({
     days: 0,
     hours: 0,
     minutes: 0,
     seconds: 0,
   });
+
   const [activePhoto, setActivePhoto] = useState<number | null>(null);
+
+  // Music state
+  const audioRef = useRef<HTMLAudioElement>(null);
+  const [musicPlaying, setMusicPlaying] = useState(false);
+  const [musicMuted, setMusicMuted] = useState(false);
+  const [musicError, setMusicError] = useState(false);
 
   const isAmharic = language === "am";
   const t = translations[language];
+
+  // Start music when the visitor opens the invitation
+  const handleOpenInvitation = async () => {
+    setOpened(true);
+
+    const audio = audioRef.current;
+
+    if (!audio) return;
+
+    audio.volume = 0.25;
+    audio.muted = false;
+
+    try {
+      await audio.play();
+
+      setMusicPlaying(true);
+      setMusicMuted(false);
+      setMusicError(false);
+    } catch (error) {
+      console.warn("Music playback could not start:", error);
+      setMusicPlaying(false);
+    }
+  };
+
+  // Mute, unmute, or start the music
+  const toggleMusic = async () => {
+    const audio = audioRef.current;
+
+    if (!audio || musicError) return;
+
+    if (audio.paused) {
+      audio.volume = 0.25;
+      audio.muted = false;
+
+      try {
+        await audio.play();
+
+        setMusicPlaying(true);
+        setMusicMuted(false);
+        setMusicError(false);
+      } catch (error) {
+        console.warn("Unable to play music:", error);
+        setMusicPlaying(false);
+      }
+
+      return;
+    }
+
+    audio.muted = !audio.muted;
+    setMusicMuted(audio.muted);
+  };
 
   useEffect(() => {
     document.documentElement.lang = language;
@@ -195,6 +263,8 @@ export default function Home() {
   useEffect(() => {
     if (activePhoto === null) return;
 
+    const previousOverflow = document.body.style.overflow;
+
     const closeOnEscape = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
         setActivePhoto(null);
@@ -220,9 +290,18 @@ export default function Home() {
 
     return () => {
       window.removeEventListener("keydown", closeOnEscape);
-      document.body.style.overflow = "";
+      document.body.style.overflow = previousOverflow;
     };
   }, [activePhoto]);
+
+  // Stop music when the page is closed or navigated away from
+  useEffect(() => {
+    const audio = audioRef.current;
+
+    return () => {
+      audio?.pause();
+    };
+  }, []);
 
   const calendarUrl = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(
     "Kaleb & Semawit Wedding",
@@ -232,6 +311,66 @@ export default function Home() {
 
   return (
     <main className={isAmharic ? "amharic-mode" : ""}>
+      {/* BACKGROUND MUSIC */}
+      <audio
+        ref={audioRef}
+        loop
+        preload="none"
+        onPlay={() => {
+          setMusicPlaying(true);
+          setMusicError(false);
+        }}
+        onPause={() => setMusicPlaying(false)}
+        onVolumeChange={(event) => {
+          setMusicMuted(event.currentTarget.muted);
+        }}
+        onError={() => {
+          setMusicError(true);
+          setMusicPlaying(false);
+        }}
+      >
+        <source src={MUSIC_URL} type="audio/ogg" />
+      </audio>
+
+      {/* FLOATING MUSIC CONTROL */}
+      {opened && (
+        <button
+          type="button"
+          className={`music-toggle ${
+            musicPlaying && !musicMuted ? "music-active" : ""
+          }`}
+          onClick={toggleMusic}
+          aria-label={
+            musicError
+              ? t.musicUnavailable
+              : musicPlaying && !musicMuted
+                ? t.muteMusic
+                : t.playMusic
+          }
+          title={
+            musicError
+              ? t.musicUnavailable
+              : musicPlaying && !musicMuted
+                ? t.muteMusic
+                : t.playMusic
+          }
+          disabled={musicError}
+        >
+          <span className="music-icon" aria-hidden="true">
+            {musicPlaying && !musicMuted ? "♫" : "♪"}
+          </span>
+
+          <span className="music-toggle-label">
+            {musicError
+              ? t.musicUnavailable
+              : musicPlaying && !musicMuted
+                ? t.muteMusic
+                : t.playMusic}
+          </span>
+        </button>
+      )}
+
+      {/* OPENING INVITATION */}
       {!opened && (
         <section className="opening-screen">
           <div className="opening-frame">
@@ -242,7 +381,7 @@ export default function Home() {
 
             <button
               className="envelope"
-              onClick={() => setOpened(true)}
+              onClick={handleOpenInvitation}
               aria-label={t.openInvitation}
             >
               <div className="envelope-back" />
@@ -550,9 +689,6 @@ export default function Home() {
           </button>
         </div>
       )}
-
-      {/* FLOATING MUSIC PLAYER */}
-      <MusicPlayer />
     </main>
   );
 }
