@@ -5,19 +5,19 @@ import { useEffect, useState } from "react";
 const weddingDate = new Date("2027-01-10T00:00:00");
 
 const gallery = [
-  { src: "/images/join.webp", alt: "Kaleb and Semawit together" },
-  { src: "/images/image2.webp", alt: "A special moment" },
-  { src: "/images/image3.webp", alt: "A beautiful memory" },
-  { src: "/images/image4.webp", alt: "A special moment" },
-  { src: "/images/image5.webp", alt: "A special moment" },
-  { src: "/images/image6.webp", alt: "A special moment" },
-  { src: "/images/image7.webp", alt: "A special moment" },
-  { src: "/images/image8.webp", alt: "A special moment" },
-  { src: "/images/image9.webp", alt: "A special moment" },
-  { src: "/images/image10.webp", alt: "A special moment" },
-  { src: "/images/image11.webp", alt: "A special moment" },
-  { src: "/images/image1.webp", alt: "A special moment" },
-  { src: "/images/image12.webp", alt: "A special moment" },
+  { src: "/images/webp/join.webp", alt: "Kaleb and Semawit together" },
+  { src: "/images/webp/image2.webp", alt: "A special moment" },
+  { src: "/images/webp/image3.webp", alt: "A beautiful memory" },
+  { src: "/images/webp/image4.webp", alt: "A special moment" },
+  { src: "/images/webp/image5.webp", alt: "A special moment" },
+  { src: "/images/webp/image6.webp", alt: "A special moment" },
+  { src: "/images/webp/image7.webp", alt: "A special moment" },
+  { src: "/images/webp/image8.webp", alt: "A special moment" },
+  { src: "/images/webp/image9.webp", alt: "A special moment" },
+  { src: "/images/webp/image10.webp", alt: "A special moment" },
+  { src: "/images/webp/image11.webp", alt: "A special moment" },
+  { src: "/images/webp/image1.webp", alt: "A special moment" },
+  { src: "/images/webp/image12.webp", alt: "A special moment" },
 ];
 
 const events = [
