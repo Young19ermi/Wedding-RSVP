@@ -1,0 +1,1131 @@
+
+@import "tailwindcss";
+
+/* =========================================
+   LOCAL AMHARIC FONT
+========================================= */
+
+@font-face {
+  font-family: "Waldba";
+  src: url("/fonts/waldba_yigezu_bisrat_gothic.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --ivory: #f8f4ed;
+  --paper: #fffdf8;
+  --gold: #b99a68;
+  --gold-light: #dfcba8;
+  --burgundy: #713b45;
+  --dark: #302922;
+  --muted: #887d70;
+  --line: #e5dac9;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 20px;
+}
+
+body {
+  margin: 0;
+  background: var(--ivory);
+  color: var(--dark);
+  font-family: Arial, sans-serif;
+}
+button, a {
+  font: inherit;
+}
+
+button {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 5px;
+}
+
+.amharic-text,
+.amharic-mode,
+.couple-names {
+  font-family: "Waldba", serif;
+}
+
+.amharic-text {
+  color: var(--burgundy);
+  font-size: 16px;
+  line-height: 2;
+}
+
+/* =========================================
+   TYPOGRAPHY
+========================================= */
+
+.eyebrow {
+  margin: 0;
+  color: var(--gold);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 3px;
+  line-height: 1.8;
+  text-align: center;
+}
+
+.section-title {
+  margin: 18px 0 30px;
+  color: var(--dark);
+  font-family: Georgia, serif;
+  font-size: clamp(35px, 8vw, 53px);
+  font-weight: 400;
+  line-height: 1.15;
+  text-align: center;
+}
+
+/* =========================================
+   OPENING ENVELOPE
+========================================= */
+
+.opening-screen {
+  position: fixed;
+  z-index: 100;
+  inset: 0;
+  display: grid;
+  overflow: hidden;
+  place-items: center;
+  padding: 30px 20px;
+  background:
+    radial-gradient(ellipse at 50% 43%, #fff 0%, transparent 57%),
+    linear-gradient(135deg, #f7f2e9, #fbf8f1 48%, #f1e9dc);
+}
+
+.opening-screen::before,
+.opening-screen::after {
+  position: absolute;
+  inset: 12px;
+  border: 1px solid rgba(185,154,104,.42);
+  content: "";
+  pointer-events: none;
+}
+
+.opening-screen::after {
+  inset: 18px;
+  border-color: rgba(185,154,104,.2);
+}
+
+.opening-frame {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  width: min(100%, 440px);
+  flex-direction: column;
+  align-items: center;
+}
+
+.opening-topline {
+  display: flex;
+  width: 100%;
+  justify-content: space-between;
+  margin-bottom: 34px;
+  padding: 0 5px;
+  color: #a48a63;
+  font-size: 8px;
+  letter-spacing: 2.2px;
+}
+
+.envelope {
+  position: relative;
+  width: min(100%, 390px);
+  height: clamp(245px, 67vw, 300px);
+  padding: 0;
+  overflow: visible;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  perspective: 1400px;
+  filter: drop-shadow(0 22px 30px rgba(74,53,37,.15));
+}
+
+.envelope-back,
+.envelope-front {
+  position: absolute;
+  inset: 0;
+  border: 1px solid #d3bd98;
+  background: linear-gradient(145deg,#f1e8db,#e4d5c0);
+}
+
+.envelope-front {
+  z-index: 3;
+  overflow: hidden;
+  background: linear-gradient(145deg,#eee4d5,#e6d8c4);
+}
+
+.envelope-fold {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.envelope-fold-left {
+  background: linear-gradient(115deg,#f2e9dc,#e5d6c1);
+  clip-path: polygon(0 0,51% 55%,0 100%);
+}
+
+.envelope-fold-right {
+  background: linear-gradient(245deg,#f4ecdf,#e3d3bd);
+  clip-path: polygon(100% 0,49% 55%,100% 100%);
+}
+
+.envelope-fold-bottom {
+  border-top: 1px solid rgba(185,154,104,.4);
+  background: linear-gradient(0deg,#dfceb5,#eee3d2);
+  clip-path: polygon(0 100%,50% 48%,100% 100%);
+}
+
+.wax-seal {
+  position: absolute;
+  z-index: 5;
+  top: 50%;
+  left: 50%;
+  display: grid;
+  width: 58px;
+  height: 58px;
+  place-items: center;
+  transform: translate(-50%,-50%);
+  border: 1px solid rgba(255,255,255,.38);
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%,#91545d,#713b45 72%);
+  color: #f7e9d4;
+  box-shadow: 0 4px 12px rgba(74,35,43,.25);
+  pointer-events: none;
+  font-family: Georgia,serif;
+}
+
+.envelope-flap {
+  position: absolute;
+  z-index: 4;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 56%;
+  transform-origin: top center;
+  background: linear-gradient(180deg,#f6eee2,#e4d4bd);
+  clip-path: polygon(0 0,100% 0,50% 100%);
+  pointer-events: none;
+}
+
+.opening-instruction {
+  margin-top: 43px;
+  text-align: center;
+}
+
+.opening-instruction .eyebrow {
+  margin-bottom: 10px;
+}
+
+.opening-instruction span {
+  color: #8b7c6b;
+  font-family: Georgia,serif;
+  font-size: 18px;
+}
+
+.opening-bottomline {
+  margin-top: 47px;
+  color: #a48a63;
+  font-family: Georgia,serif;
+  font-size: 14px;
+  letter-spacing: 3px;
+}
+
+.opening-bottomline span {
+  padding: 0 8px;
+  color: var(--burgundy);
+}
+
+/* =========================================
+   HERO BACKGROUND IMAGE
+========================================= */
+
+.hero {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  min-height: 100svh;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 115px 25px 75px;
+  background-color: #40332f;
+  background-image:
+    linear-gradient(
+      to bottom,
+      rgba(30,22,20,.42),
+      rgba(30,22,20,.25) 45%,
+      rgba(30,22,20,.72)
+    ),
+    url("/images/wedding-hero.jpg");
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  color: #fffaf1;
+  text-align: center;
+}
+
+.hero-overlay {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(30,22,20,.15),
+    rgba(30,22,20,.25),
+    rgba(30,22,20,.4)
+  );
+  pointer-events: none;
+}
+
+.hero::after {
+  position: absolute;
+  inset: 15px;
+  border: 1px solid rgba(255,255,255,.2);
+  content: "";
+  pointer-events: none;
+}
+
+.language-switcher {
+  position: absolute;
+  z-index: 3;
+  top: 25px;
+  right: 25px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 14px;
+  border: 1px solid rgba(255,255,255,.4);
+  border-radius: 30px;
+  background: rgba(30,24,22,.25);
+  backdrop-filter: blur(10px);
+}
+
+.language-switcher button {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: rgba(255,255,255,.7);
+  cursor: pointer;
+  font-size: 11px;
+}
+
+.language-switcher button.active {
+  color: white;
+  font-weight: 700;
+}
+
+.language-switcher span {
+  width: 1px;
+  height: 13px;
+  background: rgba(255,255,255,.5);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  width: min(100%,700px);
+  flex-direction: column;
+  align-items: center;
+}
+
+.hero .eyebrow {
+  color: #e7d0a9;
+}
+
+/* =========================================
+   AMHARIC COUPLE NAMES
+========================================= */
+
+.couple-names {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+  margin: 30px 0;
+  color: #fffaf0;
+  font-family: "Waldba", serif;
+  font-size: clamp(70px, 15vw, 125px);
+  font-weight: 400;
+  line-height: 1.12;
+  text-align: center;
+  text-shadow: 0 3px 25px rgba(0,0,0,.4);
+}
+
+.couple-names span {
+  display: block;
+}
+
+.name-first,
+.name-second {
+  opacity: 0;
+  clip-path: inset(0 100% 0 0);
+}
+
+.name-ampersand {
+  margin: 0;
+  color: #e4c99c;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: .58em;
+  font-weight: 700;
+  line-height: 1.1;
+  opacity: 0;
+}
+
+.names-animate .name-first {
+  animation: write-name 1.9s ease-out .25s forwards;
+}
+
+.names-animate .name-ampersand {
+  animation: fade-ampersand .8s ease 1.8s forwards;
+}
+
+.names-animate .name-second {
+  animation: write-name 2s ease-out 2.3s forwards;
+}
+
+@keyframes write-name {
+  0% {
+    opacity: 0;
+    clip-path: inset(0 100% 0 0);
+    transform: translateY(8px);
+  }
+  15% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+    clip-path: inset(0 0 0 0);
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-ampersand {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-rule {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 8px 0 20px;
+  color: #e4c99c;
+}
+
+.hero-rule span {
+  width: 43px;
+  height: 1px;
+  background: #e4c99c;
+}
+
+.rule-diamond {
+  font-size: 9px;
+}
+
+.hero-description {
+  max-width: 390px;
+  margin: 0 auto;
+  color: rgba(255,250,241,.95);
+  font-size: 14px;
+  line-height: 2;
+}
+
+.hero-save-date {
+  margin-top: 38px;
+}
+
+.date-heading {
+  margin: 12px 0 4px;
+  color: #fffaf1;
+  font-family: Georgia,serif;
+  font-size: clamp(20px,5vw,30px);
+  font-weight: 400;
+  letter-spacing: 1.5px;
+}
+
+.date-heading span {
+  color: #e4c99c;
+}
+
+.hero-location {
+  margin: 12px 0 0;
+  color: rgba(255,250,241,.85);
+  font-size: 12px;
+}
+
+.scroll-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 40px;
+  padding-bottom: 9px;
+  border-bottom: 1px solid rgba(255,255,255,.45);
+  color: white;
+  font-size: 9px;
+  letter-spacing: 2px;
+  text-decoration: none;
+}
+
+.scroll-link span {
+  font-size: 16px;
+}
+
+.hero-bottom-note {
+  position: absolute;
+  z-index: 1;
+  bottom: 25px;
+  color: rgba(255,250,241,.7);
+  font-size: 8px;
+  letter-spacing: 3px;
+}
+
+/* =========================================
+   WELCOME
+========================================= */
+
+.welcome-section {
+  padding: 100px 24px;
+  background: var(--paper);
+  text-align: center;
+}
+
+.wedding-rings {
+  display: block;
+  width: min(100%,350px);
+  aspect-ratio: 4 / 3;
+  margin: 40px auto 30px;
+  border: 8px solid white;
+  object-fit: cover;
+  box-shadow: 0 15px 35px rgba(50,35,25,.12);
+}
+
+.welcome-message {
+  max-width: 550px;
+  margin: 30px auto;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 2.1;
+}
+
+.scripture-card {
+  position: relative;
+  max-width: 590px;
+  margin: 45px auto;
+  padding: 42px 30px 38px;
+  border: 1px solid #dfd1ba;
+  background: radial-gradient(ellipse at top,rgba(247,240,226,.8),transparent 70%),var(--ivory);
+}
+
+.scripture-ornament {
+  display: block;
+  color: var(--gold);
+  font-family: Georgia,serif;
+  font-size: 52px;
+  line-height: .8;
+}
+
+.scripture-card h3 {
+  margin: 25px 0;
+  color: var(--burgundy);
+  font-family: Georgia,serif;
+  font-size: clamp(23px,5vw,33px);
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+.scripture-reference {
+  color: var(--gold);
+  font-size: 9px;
+  letter-spacing: 2px;
+}
+
+/* =========================================
+   COUNTDOWN
+========================================= */
+
+.countdown-section {
+  padding: 100px 24px;
+  background: var(--ivory);
+  text-align: center;
+}
+
+.countdown-grid {
+  display: grid;
+  width: min(100%,490px);
+  grid-template-columns: repeat(4,1fr);
+  gap: 10px;
+  margin: 40px auto 0;
+}
+
+.countdown-item {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 21px 5px;
+  border: 1px solid #dfd1ba;
+  background: var(--paper);
+}
+
+.countdown-item strong {
+  color: var(--burgundy);
+  font-family: Georgia,serif;
+  font-size: clamp(27px,7vw,42px);
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+}
+
+.countdown-item span {
+  color: var(--muted);
+  font-size: 9px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+/* =========================================
+   GALLERY
+========================================= */
+
+.gallery-section {
+  padding: 100px 22px;
+  background: var(--paper);
+  text-align: center;
+}
+
+.gallery-description {
+  max-width: 430px;
+  margin: -12px auto 42px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+.gallery-grid {
+  display: grid;
+  width: min(100%,950px);
+  grid-template-columns: repeat(3,1fr);
+  gap: 12px;
+  margin: auto;
+}
+
+.gallery-photo {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 4 / 5;
+  padding: 0;
+  border: 0;
+  background: #e8ded0;
+  cursor: pointer;
+}
+
+.gallery-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .6s ease;
+}
+
+.gallery-photo:hover img {
+  transform: scale(1.06);
+}
+
+.gallery-hover {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: rgba(54,35,35,.35);
+  color: white;
+  font-size: 10px;
+  letter-spacing: 2px;
+  opacity: 0;
+  transition: opacity .3s;
+}
+
+.gallery-photo:hover .gallery-hover,
+.gallery-photo:focus-visible .gallery-hover {
+  opacity: 1;
+}
+
+/* =========================================
+   PROGRAM / TIMELINE
+========================================= */
+
+.program-section {
+  padding: 100px 24px;
+  background: var(--ivory);
+  text-align: center;
+}
+
+.program-intro {
+  max-width: 420px;
+  margin: 20px auto 50px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+.timeline {
+  position: relative;
+  max-width: 570px;
+  margin: auto;
+  text-align: left;
+}
+
+.timeline::before {
+  position: absolute;
+  top: 20px;
+  bottom: 30px;
+  left: 22px;
+  width: 1px;
+  background: #d7c29e;
+  content: "";
+}
+
+.timeline-item {
+  position: relative;
+  display: flex;
+  gap: 22px;
+  padding-bottom: 38px;
+}
+
+.timeline-marker {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  flex: 0 0 45px;
+  height: 45px;
+  place-items: center;
+  border: 1px solid var(--gold);
+  border-radius: 50%;
+  background: var(--ivory);
+  color: var(--burgundy);
+  font-size: 20px;
+}
+
+.timeline-content {
+  position: relative;
+  flex: 1;
+  padding: 3px 0 15px;
+  border-bottom: 1px solid #e8dfd2;
+}
+
+.timeline-number {
+  position: absolute;
+  top: 0;
+  right: 0;
+  color: #c8b38e;
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+.timeline-time {
+  color: var(--gold);
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+
+.timeline-content h3 {
+  margin: 12px 0 5px;
+  color: var(--burgundy);
+  font-family: Georgia,serif;
+  font-size: 24px;
+  font-weight: 400;
+}
+
+.timeline-description {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+/* =========================================
+   CALENDAR
+========================================= */
+
+.calendar-section {
+  padding: 100px 24px;
+  background: var(--paper);
+  text-align: center;
+}
+
+.calendar-section > div > p:not(.eyebrow) {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.calendar-button {
+  display: inline-block;
+  margin-top: 25px;
+  padding: 16px 24px;
+  border: 1px solid var(--gold);
+  color: var(--burgundy);
+  font-size: 9px;
+  letter-spacing: 1.5px;
+  text-decoration: none;
+  transition: all .3s;
+}
+
+.calendar-button:hover {
+  border-color: var(--burgundy);
+  background: var(--burgundy);
+  color: white;
+}
+
+/* =========================================
+   CLOSING
+========================================= */
+
+.closing-section {
+  padding: 100px 24px;
+  background: var(--burgundy);
+  color: #fff8ed;
+  text-align: center;
+}
+
+.closing-flower {
+  display: block;
+  margin-bottom: 22px;
+  color: #dfc69b;
+  font-size: 35px;
+}
+
+.closing-title {
+  max-width: 700px;
+  margin: 30px auto;
+  color: #fff8ed;
+  font-family: Georgia,serif;
+  font-size: clamp(40px,9vw,70px);
+  font-weight: 400;
+  line-height: 1.12;
+}
+
+.closing-rings {
+  display: block;
+  width: min(100%,240px);
+  aspect-ratio: 1;
+  margin: 35px auto;
+  border: 5px solid rgba(255,255,255,.3);
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.closing-names {
+  margin: 35px 0;
+  font-family: Georgia,serif;
+  font-size: 19px;
+  letter-spacing: 2px;
+}
+
+.closing-names span {
+  padding: 0 10px;
+  color: #dfc69b;
+}
+
+.closing-thanks {
+  max-width: 360px;
+  margin: 25px auto;
+  color: #eadbd0;
+  font-size: 13px;
+  line-height: 2;
+}
+
+.closing-divider {
+  margin: 35px auto;
+  color: #dfc69b;
+}
+
+/* =========================================
+   PHOTO LIGHTBOX
+========================================= */
+
+.photo-lightbox {
+  position: fixed;
+  z-index: 200;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 55px 70px;
+  background: rgba(25,20,19,.97);
+  color: white;
+}
+
+.lightbox-close {
+  position: absolute;
+  top: 22px;
+  right: 24px;
+  display: grid;
+  width: 45px;
+  height: 45px;
+  place-items: center;
+  border: 1px solid rgba(255,255,255,.25);
+  border-radius: 50%;
+  background: transparent;
+  color: white;
+  cursor: pointer;
+  font-size: 27px;
+}
+
+.lightbox-content {
+  display: flex;
+  max-width: 900px;
+  max-height: 100%;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+}
+
+.lightbox-content img {
+  display: block;
+  max-width: 100%;
+  max-height: calc(100svh - 130px);
+  object-fit: contain;
+}
+
+.lightbox-content p {
+  color: rgba(255,255,255,.65);
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+.lightbox-arrow {
+  position: absolute;
+  top: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 46px;
+  height: 46px;
+
+  padding: 0;
+  margin: 0;
+
+  transform: translateY(-50%);
+
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 50%;
+
+  background: rgba(255, 255, 255, 0.08);
+  color: white;
+
+  cursor: pointer;
+  line-height: 1;
+}
+
+.lightbox-arrow svg {
+  display: block;
+  width: 21px;
+  height: 21px;
+  flex-shrink: 0;
+}
+
+.lightbox-previous {
+  left: 20px;
+}
+
+.lightbox-next {
+  right: 20px;
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 600px) {
+  .hero {
+    padding: 110px 20px 75px;
+    background-position: center center;
+  }
+
+  .hero-content {
+    margin-top: 15px;
+  }
+
+  .couple-names {
+    font-size: clamp(70px,18vw,105px);
+    margin: 25px 0;
+  }
+
+  .hero-description {
+    max-width: 330px;
+    font-size: 13px;
+  }
+
+  .date-heading {
+    font-size: clamp(18px,5vw,25px);
+  }
+
+  .language-switcher {
+    top: 25px;
+    right: 25px;
+  }
+
+  .welcome-section,
+  .countdown-section,
+  .gallery-section,
+  .program-section,
+  .calendar-section {
+    padding: 78px 20px;
+  }
+
+  .countdown-grid {
+    gap: 6px;
+  }
+
+  .countdown-item {
+    padding: 17px 3px;
+  }
+
+  .countdown-item span {
+    font-size: 8px;
+    letter-spacing: .5px;
+  }
+
+  .gallery-grid {
+    grid-template-columns: repeat(2,1fr);
+    gap: 7px;
+  }
+
+  .timeline-item {
+    gap: 17px;
+  }
+
+  .timeline-content h3 {
+    font-size: 21px;
+  }
+
+  .closing-section {
+    padding: 85px 22px;
+  }
+
+  .photo-lightbox {
+    padding: 65px 48px;
+  }
+
+  .lightbox-previous {
+    left: 8px;
+  }
+
+  .lightbox-next {
+    right: 8px;
+  }
+
+  .lightbox-arrow {
+    width: 36px;
+    height: 36px;
+  }
+}
+
+@media (max-width: 360px) {
+  .couple-names {
+    font-size: 66px;
+  }
+
+  .opening-topline {
+    font-size: 7px;
+    letter-spacing: 1.5px;
+  }
+
+  .countdown-grid {
+    gap: 4px;
+  }
+
+  .countdown-item strong {
+    font-size: 25px;
+  }
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
+/* =========================================
+   AMHARIC LANGUAGE MODE
+========================================= */
+
+main.amharic-mode,
+main.amharic-mode * {
+  font-family: "Waldba", serif;
+}
+
+main.amharic-mode .name-ampersand,
+main.amharic-mode .wax-seal {
+  font-family: "Waldba", serif;
+}
+
+.scripture-amharic {
+  margin: 20px 0 0;
+  color: var(--burgundy);
+  font-size: 17px;
+  line-height: 2.1;
+  text-align: center;
+}
+
+.scripture-amharic strong {
+  font-weight: 700;
+}
+
+/* Keep Amharic section headings readable */
+.amharic-mode .section-title,
+.amharic-mode .closing-title,
+.amharic-mode .timeline-content h3 {
+  line-height: 1.6;
+}
+
+/* =========================================
+   LIGHTBOX ARROW ALIGNMENT
+========================================= */
+
+.lightbox-arrow {
+  display: grid;
+  place-items: center;
+  padding: 0;
+  line-height: 1;
+  text-align: center;
+}
+
+.lightbox-arrow svg {
+  display: block;
+}
+
+.lightbox-arrow.lightbox-next,
+.lightbox-arrow.lightbox-previous {
+  font-size: 30px;
+}
