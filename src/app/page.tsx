@@ -5,11 +5,10 @@ import { useEffect, useRef, useState } from "react";
 const weddingDate = new Date("2027-01-10T10:00:00");
 
 // Temporary Christian background music
-const MUSIC_URL =
-  "https://commons.wikimedia.org/wiki/Special:Redirect/file/Praise,_my_soul,_the_King_of_heaven.ogg";
-
+const MUSIC_URL = "/audio/song.m4a";
 const gallery = [
   { src: "/images/webp/join.webp", alt: "Kaleb and Semawit together" },
+  { src: "/images/webp/image1.webp", alt: "A special moment" },
   { src: "/images/webp/image2.webp", alt: "A special moment" },
   { src: "/images/webp/image3.webp", alt: "A beautiful memory" },
   { src: "/images/webp/image4.webp", alt: "A special moment" },
@@ -20,8 +19,12 @@ const gallery = [
   { src: "/images/webp/image9.webp", alt: "A special moment" },
   { src: "/images/webp/image10.webp", alt: "A special moment" },
   { src: "/images/webp/image11.webp", alt: "A special moment" },
-  { src: "/images/webp/image1.webp", alt: "A special moment" },
   { src: "/images/webp/image12.webp", alt: "A special moment" },
+  { src: "/images/webp/image13.webp", alt: "A special moment" },
+  { src: "/images/webp/image14.webp", alt: "A special moment" },
+  { src: "/images/webp/image15.webp", alt: "A special moment" },
+  // { src: "/images/webp/image16.webp", alt: "A special moment" },
+  // { src: "/images/webp/image17.webp", alt: "A special moment" },
 ];
 
 const events = [
@@ -112,7 +115,7 @@ const translations = {
     openingEyebrow: "ልዩ የግብዣ ጥሪ",
     openingInstruction: "ግብዣችንን ለማየት ይክፈቱ",
     openInvitation: "የሰርግ ግብዣውን ይክፈቱ",
-    heroEyebrow: "በእግዚአብሔር ጸጋ እና በፍቅር",
+    heroEyebrow: "በእግዚአብሔር ጸጋ እና ፍቅር",
     heroDescription: "ከቤተሰቦቻችን ጋር የዘላለም ፍቅራችንን መጀመሪያ እንድታከብሩ በደስታ እንጋብዛችኋለን።",
     saveDate: "ቀኑን ይያዙ",
     date: "እሑድ፣ ጥር 2፣ 2019",
@@ -120,7 +123,7 @@ const translations = {
     discover: "የፍቅራችንን ታሪክ ይመልከቱ",
     bottomNote: "በፍቅር፣ ካሌብ እና ሰማዊት",
     welcomeEyebrow: "የማይረሳ ቀን",
-    welcomeTitle: "በደስታ ልባችን እንኳን ደህና መጡ",
+    welcomeTitle: "እንኳን ደህና መጡ",
     welcomeMessage:
       "በፍቅር፣ በእምነት እና በአንድነት የሚጀምረውን አዲስ ሕይወታችንን ከእናንተ ጋር ለማክበር በደስታ እንጋብዛችኋለን።",
     verseTitle: "ከሁሉ በላይ እርስ በርሳችሁ ጥልቅ ፍቅር ይኑራችሁ።",
@@ -329,7 +332,7 @@ export default function Home() {
           setMusicPlaying(false);
         }}
       >
-        <source src={MUSIC_URL} type="audio/ogg" />
+        <source src={MUSIC_URL} type="audio/m4a" />
       </audio>
 
       {/* FLOATING MUSIC CONTROL */}
@@ -446,21 +449,21 @@ export default function Home() {
 
           <div className="hero-rule">
             <span />
-            <span className="rule-diamond">◆</span>
+            <span className="rule-diamond"></span>
             <span />
           </div>
 
-          <p className="hero-description">{t.heroDescription}</p>
+          <h3 className="hero-description">{t.heroDescription}</h3>
 
           <div className="hero-save-date">
             <p className="eyebrow">{t.saveDate}</p>
             <h2 className="date-heading">{formatWeddingDate(language)}</h2>
-            <p className="hero-location">◉ &nbsp; {t.location}</p>
+            {/* <p className="hero-location">◉ &nbsp; {t.location}</p> */}
           </div>
 
           <a className="scroll-link" href="#welcome">
             {t.discover}
-            <span>↓</span>
+            {/* <span>↓</span> */}
           </a>
         </div>
 
@@ -475,7 +478,7 @@ export default function Home() {
 
         <img
           className="wedding-rings"
-          src="/images/wedding-rings.jpg"
+          src="/images/webp/wedding-rings.webp"
           alt={
             isAmharic ? "የሰርግ ቀለበቶች ፎቶ" : "A photograph of two wedding rings"
           }
@@ -620,7 +623,7 @@ export default function Home() {
 
         <img
           className="closing-rings"
-          src="/images/wedding-rings.jpg"
+          src="https://media.istockphoto.com/id/1426222506/photo/golden-wedding-rings.jpg?s=612x612&w=0&k=20&c=6iNx6sEwp1ajwx8zMTiwsqAyDWin_ICDxeAx4IA5y5s="
           alt={isAmharic ? "የሰርግ ቀለበቶች" : "Wedding rings"}
           loading="lazy"
           decoding="async"

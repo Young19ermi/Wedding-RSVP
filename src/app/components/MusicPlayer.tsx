@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-
 export default function MusicPlayer() {
   const audioRef = useRef<HTMLAudioElement>(null);
   const [playing, setPlaying] = useState(false);
@@ -42,12 +41,7 @@ export default function MusicPlayer() {
 
   return (
     <>
-      <audio
-        ref={audioRef}
-        src="/audio/wedding-song.mp3"
-        loop
-        preload="none"
-      />
+      <audio ref={audioRef} src="/audio/song.m4a" loop preload="none" />
 
       <button
         type="button"

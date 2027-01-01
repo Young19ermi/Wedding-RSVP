@@ -485,11 +485,11 @@ a:focus-visible {
   display: flex;
   align-items: center;
   gap: 12px;
-  margin-top: 40px;
+  margin-top: 42px;
   padding-bottom: 9px;
   border-bottom: 1px solid rgba(255, 255, 255, .45);
   color: white;
-  font-size: 9px;
+  font-size: 14px;
   letter-spacing: 2px;
   text-decoration: none;
 }
@@ -503,8 +503,8 @@ a:focus-visible {
   z-index: 1;
   bottom: 25px;
   color: rgba(255, 250, 241, .7);
-  font-size: 8px;
-  letter-spacing: 3px;
+  font-size: 14px;
+  letter-spacing: 6px;
 }
 
 /* =========================================
@@ -1093,8 +1093,8 @@ main.amharic-mode .wax-seal {
   }
 
   .hero-description {
-    max-width: 330px;
-    font-size: 13px;
+    max-width: 360px;
+    font-size: 16px;
   }
 
   .date-heading {
