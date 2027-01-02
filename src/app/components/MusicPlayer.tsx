@@ -1,56 +1,102 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-export default function MusicPlayer() {
+import { MUSIC_URL } from "../wedding/data";
+import type { Translation } from "../wedding/types";
+
+type Props = {
+  t: Translation;
+  startPlaying: boolean;
+};
+
+export default function MusicPlayer({ t, startPlaying }: Props) {
   const audioRef = useRef<HTMLAudioElement>(null);
   const [playing, setPlaying] = useState(false);
+  const [muted, setMuted] = useState(false);
+  const [failed, setFailed] = useState(false);
+
+  useEffect(() => {
+    if (!startPlaying) return;
+
+    const audio = audioRef.current;
+    if (!audio) return;
+
+    audio.volume = 0.25;
+    audio.muted = false;
+
+    audio.play().catch((error) => {
+      console.warn("Music playback could not start:", error);
+    });
+  }, [startPlaying]);
 
   const toggleMusic = async () => {
     const audio = audioRef.current;
-    if (!audio) return;
+    if (!audio || failed) return;
 
-    if (playing) {
-      audio.pause();
-      setPlaying(false);
+    if (audio.paused) {
+      audio.volume = 0.25;
+      audio.muted = false;
+
+      try {
+        await audio.play();
+      } catch (error) {
+        console.warn("Unable to play music:", error);
+      }
       return;
     }
 
-    try {
-      await audio.play();
-      setPlaying(true);
-    } catch {
-      setPlaying(false);
-    }
+    audio.muted = !audio.muted;
+    setMuted(audio.muted);
   };
-
-  useEffect(() => {
-    const audio = audioRef.current;
-    if (!audio) return;
-
-    const handlePause = () => setPlaying(false);
-    const handlePlay = () => setPlaying(true);
-
-    audio.addEventListener("pause", handlePause);
-    audio.addEventListener("play", handlePlay);
-
-    return () => {
-      audio.removeEventListener("pause", handlePause);
-      audio.removeEventListener("play", handlePlay);
-    };
-  }, []);
 
   return (
     <>
-      <audio ref={audioRef} src="/audio/song.m4a" loop preload="none" />
+      <audio
+        ref={audioRef}
+        loop
+        preload="auto"
+        onPlay={() => setPlaying(true)}
+        onPause={() => setPlaying(false)}
+        onVolumeChange={(event) => setMuted(event.currentTarget.muted)}
+        onError={() => {
+          setFailed(true);
+          setPlaying(false);
+        }}
+      >
+        <source src={MUSIC_URL} type="audio/mp4" />
+      </audio>
 
       <button
         type="button"
-        className={`music-control ${playing ? "is-playing" : ""}`}
+        className={`music-toggle ${playing && !muted ? "music-active" : ""}`}
         onClick={toggleMusic}
-        aria-label={playing ? "Mute wedding music" : "Play wedding music"}
-        aria-pressed={playing}
+        aria-label={
+          failed
+            ? t.musicUnavailable
+            : playing && !muted
+              ? t.muteMusic
+              : t.playMusic
+        }
+        title={
+          failed
+            ? t.musicUnavailable
+            : playing && !muted
+              ? t.muteMusic
+              : t.playMusic
+        }
+        disabled={failed}
       >
-        {playing ? "♫" : "♪"}
+        <span className="music-icon" aria-hidden="true">
+          {playing && !muted ? "♫" : "♪"}
+        </span>
+
+        <span className="music-toggle-label">
+          {failed
+            ? t.musicUnavailable
+            : playing && !muted
+              ? t.muteMusic
+              : t.playMusic}
+        </span>
       </button>
     </>
   );
