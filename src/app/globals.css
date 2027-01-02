@@ -1280,3 +1280,16 @@ main.amharic-mode .wax-seal {
     padding: 0 14px;
   }
 }
+.developer-credit {
+  margin-top: 35px;
+  padding: 16px 10px;
+  text-align: center;
+  font-size: 10px;
+  letter-spacing: 1px;
+  color: rgba(255, 255, 255, 0.65);
+}
+
+.developer-credit strong {
+  color: #d8b77a;
+  font-weight: 600;
+}

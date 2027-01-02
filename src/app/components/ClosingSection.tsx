@@ -30,6 +30,9 @@ export default function ClosingSection({
       <p className="closing-thanks">{t.closingThanks}</p>
       <div className="closing-divider">✧ ───── ✧</div>
       <p className="eyebrow">{t.calendarEyebrow}</p>
+      <div className="developer-credit">
+        Designed by <strong>Jeremey</strong> | Elevate Technologies
+      </div>
     </section>
   );
 }
